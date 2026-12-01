@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Densitetslabbet">
+  <rect width="64" height="64" rx="12" fill="#FBF7EF"/>
+  <rect x="7" y="34" width="50" height="22" rx="4" fill="#CDE6F5"/>
+  <line x1="7" y1="34" x2="57" y2="34" stroke="#7FB2E5" stroke-width="2"/>
+  <rect x="22" y="15" width="20" height="25" rx="3" fill="#B45309"/>
+  <rect x="26" y="19" width="12" height="13" rx="2" fill="#D08A3A" opacity="0.55"/>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "name": "Densitetslabbet",
+  "short_name": "Densitetslabbet",
+  "description": "Densitet, massa och volym – räkna ut densiteten och avgör om föremålet flyter eller sjunker. Fysik åk 7–9.",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF7EF",
+  "theme_color": "#FBF7EF",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

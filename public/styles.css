@@ -1,0 +1,106 @@
+:root{
+  --papper:#FBF7EF;
+  --kant:#E3D9C7;
+  --ink:#2C2A26;
+  --damp:#6E6758;
+  --accent:#B45309;
+  --guld:#E8B94A;
+  --fel:#C9453D;
+  --vatten:#CDE6F5;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;background:var(--papper);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+
+/* ---------- startskärm ---------- */
+#startskarm{position:fixed;inset:0;display:grid;place-items:center;background:var(--papper);z-index:50;overflow:auto;padding:16px}
+.startinre{max-width:680px;width:100%;text-align:center;padding:8px 4px 20px}
+#startkotte svg{width:104px;height:104px;display:block;margin:0 auto 4px}
+h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
+.starttext{font-size:1.05rem;line-height:1.5;color:var(--ink);margin:.5rem 0}
+.starttext.liten{color:var(--damp);font-size:.95rem}
+.play{margin:14px auto 6px;display:block;min-width:200px;min-height:64px;font-size:1.4rem;font-weight:700;
+  background:var(--accent);color:#fff;border:0;border-radius:16px;padding:14px 34px}
+.larare{margin-top:16px;text-align:left;background:#fff;border:1px solid var(--kant);border-radius:12px;padding:12px 16px}
+.larare h2{font-size:1rem;margin:.2rem 0 .5rem;color:var(--accent)}
+.larare p{font-size:.9rem;line-height:1.45;color:var(--damp);margin:.4rem 0}
+
+/* ---------- HUD ---------- */
+#hud{flex:0 0 auto;position:relative;display:flex;align-items:center;gap:10px;padding:8px 12px 6px 92px;flex-wrap:wrap}
+#nivaKnapp{min-height:44px;min-width:96px;font-size:1rem;font-weight:600;background:#fff;border:2px solid var(--kant);border-radius:12px;padding:8px 16px;color:var(--ink)}
+.stjarna{color:var(--guld);font-size:1.4rem}
+#stjarnText{font-weight:700;font-size:1.2rem;min-width:1.4em}
+#prickar{margin-left:auto;display:flex;gap:6px;align-items:center}
+#prickar i{width:12px;height:12px;border-radius:50%;background:var(--kant);display:inline-block}
+#prickar i.gjord{background:var(--accent)}
+#prickar i.nu{background:var(--guld);transform:scale(1.25)}
+#ljud{min-width:48px;min-height:48px;font-size:1.3rem;background:#fff;border:2px solid var(--kant);border-radius:12px}
+
+/* ---------- spelplan ---------- */
+#spel{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;padding:6px 12px 12px 92px;min-height:0}
+#fragText{font-size:1.12rem;line-height:1.4;margin:2px 0 0;font-weight:600;max-width:900px}
+#scen{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:nowrap;min-height:0}
+.givet{display:flex;flex-direction:column;gap:10px;flex:0 0 auto}
+.varde{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:2px solid #EBCB74;border-radius:14px;padding:10px 16px;min-width:104px}
+.varde-namn{font-size:.9rem;color:var(--damp);font-weight:600}
+.varde-tal{font-size:1.5rem;font-weight:800;color:var(--ink);white-space:nowrap}
+.tank{flex:0 1 auto;height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.tank svg{height:100%;max-height:100%;width:auto;max-width:100%;display:block}
+
+/* ---------- ratten ---------- */
+#rattRad{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding-top:2px}
+.ratt{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:2px solid var(--kant);border-radius:16px;padding:6px 16px}
+.ratt-etikett{font-size:.9rem;font-weight:700;color:var(--damp)}
+.ratt-rad{display:flex;align-items:center;gap:14px}
+.ratt-knapp{min-width:56px;min-height:56px;font-size:1.6rem;font-weight:700;background:var(--papper);border:2px solid var(--kant);border-radius:14px;color:var(--accent)}
+.ratt-varde{font-size:2rem;font-weight:800;min-width:2.6em;text-align:center}
+.ratt-varde.ratt{color:#1a8a44}
+.ratt-varde.puls{animation:puls 1s infinite}
+.ratt-enhet{font-size:.8rem;color:var(--damp)}
+.kolla{min-height:60px;min-width:150px;font-size:1.25rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:16px;padding:12px 30px}
+
+/* ---------- svarskort (nivå 3) ---------- */
+#bricka{flex:0 0 auto;display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap}
+.bricka{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:150px;min-height:104px;padding:10px 16px;
+  background:#fff;border:2px solid var(--kant);border-radius:16px}
+.bricka svg{width:88px;height:52px}
+.bricka .namn{font-size:1.05rem;font-weight:700;color:var(--ink)}
+.bricka.puls{animation:puls 1s infinite;border-color:var(--guld);background:#FFF3C4}
+.bricka.ratt{border-color:#1a8a44;background:#EAF7EE}
+.bricka.felkort{border-color:var(--fel);background:#FBEDEC}
+@keyframes puls{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+#svarText{min-height:1.3em;font-size:1.02rem;line-height:1.35;margin:0;font-weight:600;max-width:960px}
+#svarText.ratt{color:#1a8a44}
+#svarText.fel{color:var(--fel)}
+#nastarad{display:flex;justify-content:center;gap:14px;padding-top:2px}
+#nasta{min-height:56px;min-width:180px;font-size:1.15rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:12px 28px}
+
+/* ---------- slutruta ---------- */
+#ruta{position:fixed;inset:0;background:var(--papper);display:grid;place-items:center;z-index:60;padding:20px}
+.ruteinre{text-align:center;max-width:520px}
+#rutaKotte svg{width:96px;height:96px;margin:0 auto 8px}
+#rutaText{font-size:1.4rem;font-weight:700;margin:.4rem 0}
+#rutaSiffra{font-size:1.1rem;color:var(--damp);margin-bottom:14px}
+#rutaKnapp{min-height:64px;min-width:200px;font-size:1.3rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:16px;padding:14px 30px}
+
+@media (prefers-reduced-motion: reduce){
+  .bricka.puls,.ratt-varde.puls{animation:none;outline:3px solid var(--guld)}
+}
+@media (max-width:600px){
+  #spel{padding-left:12px}
+  #fragText{font-size:1rem}
+  #scen{gap:10px}
+  .givet{gap:6px}
+  .varde{padding:6px 10px;min-width:84px}
+  .varde-tal{font-size:1.15rem}
+  .bricka{min-width:120px;min-height:92px;padding:8px 12px}
+  .bricka svg{width:70px;height:42px}
+  .ratt-knapp{min-width:48px;min-height:48px}
+  .ratt-varde{font-size:1.6rem}
+  #nasta{min-width:150px}
+}
