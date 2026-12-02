@@ -26,27 +26,6 @@ function tala(text) {
   console.warn('saknar mp3:', text);
 }
 
-/* ---------- Kotten (egen SVG, fem uttryck) ---------- */
-function kotten(uttryck) {
-  const mun = { glad: 'M40 62 q20 16 40 0', tanker: 'M44 64 q16 8 32 -2', hejar: 'M38 60 q22 22 44 0', firar: 'M36 58 q24 26 48 0', nyfiken: 'M46 64 a10 10 0 0 0 20 0' }[uttryck] || 'M40 62 q20 16 40 0';
-  const blick = uttryck === 'tanker' ? 'translate(-4,-3)' : uttryck === 'nyfiken' ? 'translate(4,2)' : '';
-  return `<svg viewBox="0 0 120 120" role="img" aria-label="Kotten">
-    <ellipse cx="60" cy="46" rx="30" ry="34" fill="#8A5A33"/>
-    <ellipse cx="60" cy="40" rx="24" ry="26" fill="#A97245"/>
-    <path d="M30 30 q6 -18 20 -14 q-2 12 -8 18z" fill="#8A5A33"/>
-    <path d="M90 30 q-6 -18 -20 -14 q2 12 8 18z" fill="#8A5A33"/>
-    <circle cx="60" cy="86" r="20" fill="#8A5A33"/>
-    <circle cx="60" cy="84" r="16" fill="#A97245"/>
-    <g transform="${blick}">
-      <circle cx="48" cy="44" r="9" fill="#fff"/><circle cx="72" cy="44" r="9" fill="#fff"/>
-      <circle cx="48" cy="45" r="4.6" fill="#2C2A26"/><circle cx="72" cy="45" r="4.6" fill="#2C2A26"/>
-    </g>
-    <circle cx="36" cy="58" r="4" fill="#E7A98F" opacity=".7"/>
-    <circle cx="84" cy="58" r="4" fill="#E7A98F" opacity=".7"/>
-    <path d="${mun}" stroke="#5C3A20" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </svg>`;
-}
-
 /* ---------- vattenlådan: blocket flyter eller sjunker efter sin densitet ---------- */
 const YTA = 70;      // vattenytan
 const BOTTEN = 184;  // lådans innerbotten
@@ -247,7 +226,6 @@ function klarniva() {
   window.skolappar?.event('round_done', Math.round(100 * st / S.upp.length));
   S.lage = 'ruta';
   $('#ruta').hidden = false;
-  $('#rutaKotte').innerHTML = kotten(sista ? 'firar' : 'hejar');
   $('#rutaText').textContent = sista ? DL.FRASER.klar : DL.FRASER.klarniva;
   $('#rutaSiffra').textContent = sista
     ? 'Du klarade alla nivåer med ' + tot + ' stjärnor av ' + UPPGIFTER.length + '.'
@@ -277,7 +255,6 @@ function andra(delta) {
 
 /* ---------- start ---------- */
 function init() {
-  $('#startkotte').innerHTML = kotten('glad');
   $('#spela').addEventListener('click', () => startaNivå(1));
   $('#nasta').addEventListener('click', nästa);
   $('#nivaKnapp').addEventListener('click', () => startaNivå(S.niva % 3 + 1));
