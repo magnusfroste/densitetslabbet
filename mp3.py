@@ -4,16 +4,15 @@ Kör: python3 mp3.py"""
 import hashlib
 import json
 import os
-import subprocess
-import time
 from concurrent.futures import ThreadPoolExecutor
+
+from omni import speak  # Shipholm's voice omni; needs SHIPHOLM_API_KEY
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LJUD = os.path.join(HERE, "public", "ljud")
 os.makedirs(LJUD, exist_ok=True)
 
-VOICE = "sv-SE-SofieNeural"
-RATE = "-4%"
+VOICE = "sv-SE-SofieNeural"  # the old voice's name: kept only so the file ids stay the same
 
 
 def synth(text):
@@ -21,30 +20,15 @@ def synth(text):
     path = os.path.join(LJUD, fid + ".mp3")
     if os.path.exists(path) and os.path.getsize(path) > 400:
         return fid
-    for forsok in range(8):
-        if forsok:
-            time.sleep(2 + forsok * 3)
-        p = subprocess.run(
-            ["edge-tts", "--text", text, "--voice", VOICE, "--rate", RATE, "--write-media", path],
-            capture_output=True, text=True, timeout=90)
-        if p.returncode == 0 and os.path.exists(path) and os.path.getsize(path) > 400:
-            return fid
-        if forsok >= 3:
-            p = subprocess.run(
-                ["edge-tts", "--text", text, "--voice", VOICE, "--write-media", path],
-                capture_output=True, text=True, timeout=90)
-            if p.returncode == 0 and os.path.exists(path) and os.path.getsize(path) > 400:
-                return fid
-        time.sleep(1)
-    if os.path.exists(path):
-        os.remove(path)
+    if speak(text, path):
+        return fid
     return None
 
 
 def main():
     lista = json.load(open(os.path.join(HERE, "stemmer.json"), encoding="utf-8"))
     lines, miss = {}, 0
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=1) as pool:
         for i, (text, fid) in enumerate(zip(lista, pool.map(synth, lista)), 1):
             if not fid:
                 miss += 1
