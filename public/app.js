@@ -287,6 +287,7 @@ function init() {
     if (S.puls.length) return;
     if (performance.now() - S.last < 9000) return;
     const u = S.upp[S.i];
+    if (!u) return; /* still on the start screen */
     if (u.typ === 'flyt') { S.puls = [DL.svarFor(u)]; ritaSvar(); }
     else { S.ratt = DL.rattSvar(u); S.puls = ['ratt']; ritaScen(); ritaSvar(); }
     window.skolappar?.event('hint');
